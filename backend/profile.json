@@ -1,0 +1,355 @@
+{
+  "chapter": 40,
+  "title": "MCP Conformance and Load Test Lab",
+  "concept": "MCP Testing, Conformance, Performance and Security Verification",
+  "domain": "Automotive Testing",
+  "policy": "Define deterministic fixtures, conformance criteria, performance budgets and reproducible test evidence.",
+  "entities": [
+    "Test case",
+    "protocol exchange",
+    "latency sample",
+    "finding",
+    "build"
+  ],
+  "capabilities": [
+    {
+      "name": "conformance_suite",
+      "description": "Conformance suite",
+      "server": "primary"
+    },
+    {
+      "name": "schema_tests",
+      "description": "schema tests",
+      "server": "primary"
+    },
+    {
+      "name": "load_test_plan",
+      "description": "load test plan",
+      "server": "primary"
+    },
+    {
+      "name": "fuzz_test_results",
+      "description": "fuzz test results",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": true,
+  "workflow": "conformance-review",
+  "records": [
+    {
+      "id": "91f49a36-2dbc-459b-a394-8679be862f2b",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Test case / synthetic alpha",
+      "kind": "Test case",
+      "data": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "cases": [
+          {
+            "name": "valid object",
+            "input": {
+              "name": "demo"
+            },
+            "expected_valid": true
+          },
+          {
+            "name": "missing field",
+            "input": {},
+            "expected_valid": false
+          },
+          {
+            "name": "wrong type",
+            "input": {
+              "name": 7
+            },
+            "expected_valid": false
+          },
+          {
+            "name": "unknown field",
+            "input": {
+              "name": "demo",
+              "extra": 1
+            },
+            "expected_valid": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "0256b43a-69ac-420f-9706-45dff70dad79",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Test case / synthetic beta",
+      "kind": "Test case",
+      "data": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "cases": [
+          {
+            "name": "valid object",
+            "input": {
+              "name": "demo"
+            },
+            "expected_valid": true
+          },
+          {
+            "name": "missing field",
+            "input": {},
+            "expected_valid": false
+          },
+          {
+            "name": "wrong type",
+            "input": {
+              "name": 7
+            },
+            "expected_valid": false
+          },
+          {
+            "name": "unknown field",
+            "input": {
+              "name": "demo",
+              "extra": 1
+            },
+            "expected_valid": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "6641009c-45e1-4546-b019-fceb279b9e9d",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Test case / synthetic alpha",
+      "kind": "Test case",
+      "data": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "cases": [
+          {
+            "name": "valid object",
+            "input": {
+              "name": "demo"
+            },
+            "expected_valid": true
+          },
+          {
+            "name": "missing field",
+            "input": {},
+            "expected_valid": false
+          },
+          {
+            "name": "wrong type",
+            "input": {
+              "name": 7
+            },
+            "expected_valid": false
+          },
+          {
+            "name": "unknown field",
+            "input": {
+              "name": "demo",
+              "extra": 1
+            },
+            "expected_valid": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "eab95a9e-56fc-4e84-9cee-b0432baebd74",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Test case / synthetic beta",
+      "kind": "Test case",
+      "data": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "cases": [
+          {
+            "name": "valid object",
+            "input": {
+              "name": "demo"
+            },
+            "expected_valid": true
+          },
+          {
+            "name": "missing field",
+            "input": {},
+            "expected_valid": false
+          },
+          {
+            "name": "wrong type",
+            "input": {
+              "name": 7
+            },
+            "expected_valid": false
+          },
+          {
+            "name": "unknown field",
+            "input": {
+              "name": "demo",
+              "extra": 1
+            },
+            "expected_valid": false
+          }
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "concurrency": 4
+  },
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "concurrency": {
+        "type": "integer",
+        "default": 4,
+        "minimum": 1,
+        "maximum": 16
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "minLength": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "type",
+                  "minLength"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "required": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "properties",
+          "required",
+          "additionalProperties"
+        ]
+      },
+      "cases": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "input": {
+            },
+            "expected_valid": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "expected_valid"
+          ]
+        }
+      }
+    },
+    "required": [
+      "schema",
+      "cases"
+    ]
+  },
+  "ui_port": 5213,
+  "api_port": 8040,
+  "accent": "#34746c",
+  "personas": [
+    "QA engineer",
+    "protocol engineer",
+    "security tester"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

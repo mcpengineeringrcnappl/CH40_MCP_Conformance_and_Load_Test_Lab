@@ -1,0 +1,15 @@
+
+> mcp-ch40-mcp-conformance-and-load-test-lab@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-aNWPVH
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 114ms
+ ✓ src/learning.test.tsx (10 tests) 274ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:37:53
+   Duration  1.10s (environment 45%, tests 22%, transform 15%, setup 9%, import 8%, worker 1%)
+

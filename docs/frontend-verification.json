@@ -1,0 +1,14 @@
+{
+  "chapter": 40,
+  "status": "passed",
+  "verification_scope": "reliability-v2",
+  "source": "frontend/",
+  "image": "mcp-ch40-companion-frontend:local",
+  "source_sha256": "a849747d266117dc36e88e7105f908543ddde0eb2370b3647c36c6b058b9a0dc",
+  "source_fingerprint_recorded_at": "2026-11-11T04:15:40.919Z",
+  "production_build": "passed",
+  "browser_checks": 18,
+  "verification_source": "verification.json",
+  "verified_at": "2026-11-10T17:39:12.050Z",
+  "unit_tests": 12
+}
